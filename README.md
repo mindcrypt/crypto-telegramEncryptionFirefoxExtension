@@ -364,3 +364,10 @@ This software is provided "as is", without warranty of any kind, express or impl
 
 This extension was written as a learning project to explore browser-based end-to-end encryption using AI vibecoding. Audit the source code
 yourself before relying on it for anything that matters.
+
+## 📸 Screenshots
+
+![Configure passphrase](configurekeyPlugin.png)
+![Clear Channel](clear%20channel.png)
+![Encrypted Channel + eye on](encrypted%20channel%20and%20eye%20ok.png)
+![Encrypted Channel + eye off](encrypted%20channel%20and%20eye%20ko.png)
