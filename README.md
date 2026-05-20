@@ -1,0 +1,2 @@
+# crypto-telegramEncryptionFirefoxExtension
+Telegram Encryption Firefox Extension
