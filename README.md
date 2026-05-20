@@ -241,9 +241,6 @@ own web client to capture plaintext before the extension encrypts it. The plaint
 in a `contenteditable` element controlled by Telegram's own JavaScript before our key
 handler fires; in principle, Telegram could intercept it there if motivated.
 
-For a stronger threat model where Telegram itself is fully untrusted, use Telegram's mobile
-**Secret Chats** (which implement MTProto E2EE) or [Signal](https://signal.org).
-
 ---
 
 ## 🔧 Technical details
@@ -365,9 +362,5 @@ MIT. See `LICENSE` file for details.
 
 This software is provided "as is", without warranty of any kind, express or implied.
 
-The author is **not a professional cryptographer**. This extension was written as a
-learning project to explore browser-based end-to-end encryption. Audit the source code
+This extension was written as a learning project to explore browser-based end-to-end encryption using AI vibecoding. Audit the source code
 yourself before relying on it for anything that matters.
-
-For high-stakes confidentiality use a tool designed and audited for that purpose:
-[Signal](https://signal.org), Telegram's mobile Secret Chats, or similar.
