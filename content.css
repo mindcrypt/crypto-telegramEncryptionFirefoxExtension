@@ -1,0 +1,3 @@
+#tc-controls { pointer-events: auto; }
+#tc-controls button:hover { transform: scale(1.1); filter: brightness(1.1); }
+#tc-controls button:active { transform: scale(0.92); }

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Telegram Crypto</title>
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280;
+      --accent: #2aabee; --border: #e5e7eb;
+      --danger: #e05050; --warn: #e89500; --ok: #34a853;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17212b; --fg: #f5f5f5; --muted: #8a9aa8;
+        --accent: #41bce8; --border: #2b3a4a;
+        --danger: #e86060; --warn: #f0a020; --ok: #4ec96e;
+      }
+    }
+    body {
+      margin: 0; padding: 18px 20px; width: 300px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--fg);
+    }
+    h1 {
+      margin: 0 0 4px 0; font-size: 16px; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+    }
+    h1 .emoji { font-size: 20px; }
+    p.subtitle {
+      margin: 0 0 16px 0; font-size: 12px; color: var(--muted); line-height: 1.4;
+    }
+    label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    .input-wrap { display: flex; align-items: center; gap: 6px; }
+    input[type="password"], input[type="text"] {
+      flex: 1; padding: 8px 10px; font-size: 14px;
+      border: 1px solid var(--border); border-radius: 8px;
+      background: var(--bg); color: var(--fg); outline: none;
+      transition: border-color 0.2s;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    input:focus { border-color: var(--accent); }
+    .toggle-vis {
+      background: none; border: none; font-size: 18px;
+      cursor: pointer; padding: 4px; color: var(--muted);
+    }
+    .strength { margin-top: 10px; }
+    .strength-bar {
+      height: 6px; width: 100%;
+      background: var(--border); border-radius: 3px; overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%; width: 0%;
+      transition: width 0.3s, background 0.3s; border-radius: 3px;
+    }
+    .strength-label {
+      margin-top: 6px; font-size: 11px;
+      display: flex; justify-content: space-between; color: var(--muted);
+    }
+    .strength-label .val { font-weight: 600; }
+    .strength-label .bits {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; opacity: 0.7;
+    }
+    .status {
+      margin-top: 12px; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 8px;
+      font-size: 12px; line-height: 1.5; color: var(--muted);
+    }
+    .status .dot {
+      display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; margin-right: 6px; vertical-align: middle;
+    }
+    .status .dot.on  { background: var(--ok); }
+    .status .dot.off { background: var(--danger); }
+    .tip {
+      margin-top: 12px; font-size: 11px;
+      color: var(--muted); line-height: 1.5;
+      padding: 8px 10px;
+      background: rgba(232, 149, 0, 0.08);
+      border-left: 3px solid var(--warn);
+      border-radius: 4px;
+    }
+    .tip strong { color: var(--fg); }
+    .saved {
+      margin-top: 10px; font-size: 11px; color: var(--accent);
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .saved.show { opacity: 1; }
+    .algo {
+      margin-top: 14px; font-size: 11px; color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <h1><span class="emoji">🔐</span> Telegram Crypto</h1>
+  <p class="subtitle">End-to-end AES-256-GCM encryption for Telegram Web</p>
+
+  <label for="passphrase">Passphrase</label>
+  <div class="input-wrap">
+    <input type="password" id="passphrase" placeholder="Enter your secret key…" autocomplete="off" spellcheck="false">
+    <button class="toggle-vis" id="toggleVis" title="Show/hide">👁️</button>
+  </div>
+
+  <div class="strength">
+    <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+    <div class="strength-label">
+      <span class="val" id="strengthLabel">—</span>
+      <span class="bits" id="strengthBits"></span>
+    </div>
+  </div>
+
+  <div class="status" id="status">
+    <span class="dot off"></span> No passphrase set
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> A strong passphrase has ≥80 bits of entropy.
+    The easiest way: use 5–6 random words separated by spaces
+    (e.g. <em>correct horse battery staple pine</em>).
+  </div>
+
+  <div class="saved" id="saved">Saved ✓</div>
+
+  <div class="algo">AES-256-GCM · PBKDF2 600k · SHA-256</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

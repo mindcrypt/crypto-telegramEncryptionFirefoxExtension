@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Telegram Crypto",
+  "version": "0.4.2",
+  "description": "End-to-end AES-256-GCM encryption for Telegram Web.",
+  "permissions": ["storage"],
+  "host_permissions": ["*://web.telegram.org/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://web.telegram.org/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Telegram Crypto",
+    "default_icon": { "48": "icons/icon48.png", "96": "icons/icon96.png" }
+  },
+  "icons": { "48": "icons/icon48.png", "96": "icons/icon96.png" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "telegram-crypto@local.dev",
+      "strict_min_version": "109.0"
+    }
+  }
+}
